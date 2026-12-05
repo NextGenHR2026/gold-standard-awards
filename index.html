@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold Standard Awards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600..900;1,9..144,500..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#09090b;--ink2:#141418;--ink3:#1d1d23;--gold:#f2c75c;--gold2:#c9962b;--gold3:#fff0b8;--crim:#b3122d;--crim2:#e0284a;--cream:#f7efe0;--mute:#a79f8d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--ink);color:var(--cream);font-family:'DM Sans',system-ui,sans-serif;font-size:16px;line-height:1.45}
+body{min-height:100vh;background:radial-gradient(120% 60% at 50% -10%,#2a1a0a 0%,transparent 60%),radial-gradient(80% 50% at 100% 100%,#3a0a14 0%,transparent 60%),var(--ink)}
+.serif{font-family:'Fraunces',Georgia,serif}
+.goldtxt{background:linear-gradient(180deg,var(--gold3),var(--gold) 45%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* atmosphere */
+.beam{position:fixed;top:-10vh;width:38vw;height:130vh;pointer-events:none;z-index:0;filter:blur(18px);opacity:.28;mix-blend-mode:screen;transform-origin:50% 0}
+.beam.a{left:-6vw;background:linear-gradient(180deg,rgba(255,236,170,.9),transparent 75%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);animation:sway 9s ease-in-out infinite alternate}
+.beam.b{right:-6vw;background:linear-gradient(180deg,rgba(255,170,190,.8),transparent 75%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);animation:sway 11s ease-in-out infinite alternate-reverse}
+@keyframes sway{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.sp{position:fixed;pointer-events:none;z-index:0;color:var(--gold);animation:tw 3s ease-in-out infinite;opacity:0}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:.9;transform:scale(1) rotate(45deg)}}
+#app{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:18px 16px 90px}
+header.top{text-align:center;padding:14px 0 8px}
+header.top .tro{width:64px;height:76px;margin:0 auto}
+header.top h1{margin:6px 0 0;font-family:'Fraunces',serif;font-weight:800;font-size:clamp(1.8rem,8vw,2.7rem);line-height:1.05;font-variation-settings:"opsz" 144}
+header.top h1 em{font-weight:600}
+header.top .sub{color:var(--mute);font-size:.85rem;letter-spacing:.22em;text-transform:uppercase;margin-top:6px}
+.trophy{filter:drop-shadow(0 0 14px rgba(242,199,92,.55));animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{filter:drop-shadow(0 0 26px rgba(255,225,130,.95))}}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid rgba(242,199,92,.25);border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.card h2,.card h3{font-family:'Fraunces',serif;margin:0 0 6px;font-weight:700}
+.card h2{font-size:1.45rem}.card h3{font-size:1.15rem;color:var(--gold)}
+.muted{color:var(--mute);font-size:.9rem}
+.tag{display:inline-block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(242,199,92,.4);border-radius:99px;padding:2px 10px}
+.btn{appearance:none;border:0;cursor:pointer;font:700 1rem 'DM Sans',sans-serif;color:#1a1204;background:linear-gradient(180deg,var(--gold3),var(--gold) 40%,var(--gold2));padding:13px 20px;border-radius:12px;min-height:48px;box-shadow:0 4px 0 #8a6416,0 8px 20px rgba(0,0,0,.4);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #8a6416}
+.btn.crim{color:#fff;background:linear-gradient(180deg,var(--crim2),var(--crim));box-shadow:0 4px 0 #6e0a1b,0 8px 20px rgba(0,0,0,.4)}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid rgba(242,199,92,.5);box-shadow:none}
+.btn.sm{padding:8px 12px;min-height:38px;font-size:.88rem;border-radius:10px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn.block{display:block;width:100%}
+input[type=text],input[type=date],input[type=email],input[type=password],textarea,select{width:100%;background:#0d0d11;color:var(--cream);border:1px solid rgba(242,199,92,.3);border-radius:10px;padding:12px;font:inherit;min-height:46px}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
+label.l{display:block;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:12px 0 5px}
+.row{display:flex;gap:8px;align-items:center}.row>*{min-width:0}.row .grow{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{border:1px dashed rgba(242,199,92,.5);background:transparent;color:var(--cream);border-radius:99px;padding:7px 12px;font:inherit;font-size:.88rem;cursor:pointer}
+.chip:hover{background:rgba(242,199,92,.12)}
+.people{display:grid;gap:8px;margin-top:10px}
+.pbtn{display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%;background:var(--ink3);color:var(--cream);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px;font:600 1rem 'DM Sans';cursor:pointer;min-height:52px}
+.pbtn:disabled{opacity:.4}
+.pbtn.on{border-color:var(--gold);background:linear-gradient(90deg,rgba(242,199,92,.2),rgba(179,18,45,.18))}
+.pbtn .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--mute);flex:none}
+.pbtn.on .dot{border-color:var(--gold);background:radial-gradient(var(--gold) 45%,transparent 50%)}
+.me{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.9rem;color:var(--mute);margin:6px 0}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;justify-content:center;gap:8px;padding:10px;background:rgba(9,9,11,.92);backdrop-filter:blur(8px);border-top:1px solid rgba(242,199,92,.25)}
+.nav button{flex:1;max-width:260px}
+.stat{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+.stat div{flex:1;min-width:90px;text-align:center;background:var(--ink3);border-radius:12px;padding:10px}
+.stat b{display:block;font:800 1.7rem 'Fraunces',serif;color:var(--gold)}
+.stat span{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.nom{border-top:1px solid rgba(255,255,255,.08);padding:10px 0;display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.nom q{display:block;color:var(--cream);font-style:italic}
+.ok{color:#8be0a4;font-size:.85rem}
+.err{color:#ff8a9d}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--crim);color:#fff;padding:10px 16px;border-radius:99px;z-index:300;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.5);max-width:92vw;text-align:center}
+.win{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.winwall .t{font:800 1.5rem 'Fraunces',serif}
+/* reveal */
+#rev{position:fixed;inset:0;z-index:200;background:#050506;color:var(--cream);display:none;overflow:hidden;cursor:pointer;user-select:none}
+#rev.on{display:block}
+#rev .spot{position:absolute;inset:0;background:radial-gradient(ellipse 45% 70% at 50% 40%,rgba(255,236,170,.32),rgba(255,236,170,.06) 55%,transparent 75%);animation:spot 4s ease-in-out infinite alternate}
+@keyframes spot{from{opacity:.7;transform:scale(.96)}to{opacity:1;transform:scale(1.05)}}
+#rev .curtL,#rev .curtR{position:absolute;top:0;bottom:0;width:12vw;background:linear-gradient(90deg,#5a0715,#b3122d 60%,#5a0715);box-shadow:0 0 60px rgba(0,0,0,.8);z-index:2}
+#rev .curtL{left:0}#rev .curtR{right:0}
+#rev .stage{position:absolute;inset:0 12vw;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3vh 2vw;z-index:3}
+#rev .kick{font-size:clamp(1rem,2.2vw,2rem);letter-spacing:.4em;text-transform:uppercase;color:var(--gold)}
+#rev .cat{font:800 clamp(2.4rem,7.5vw,8rem)/1.02 'Fraunces',serif;margin:2vh 0}
+#rev .hint{position:absolute;bottom:3vh;left:0;right:0;text-align:center;color:var(--mute);font-size:clamp(.8rem,1.4vw,1.2rem);z-index:4}
+#rev .x{position:absolute;top:2vh;right:14vw;z-index:5;background:transparent;border:1px solid rgba(242,199,92,.4);color:var(--gold);border-radius:99px;padding:6px 14px;font:inherit;cursor:pointer}
+#rev .winname{font:900 clamp(3.4rem,13vw,14rem)/1 'Fraunces',serif;margin:1vh 0;animation:pop .9s cubic-bezier(.2,1.6,.4,1) both;font-variation-settings:"opsz" 144}
+#rev .winname.multi{font-size:clamp(2.6rem,8vw,9rem)}
+#rev .votes{font-size:clamp(1.3rem,3.2vw,3.4rem);color:var(--gold);font-weight:700}
+#rev .why{font:italic 500 clamp(1.2rem,2.8vw,3rem)/1.25 'Fraunces',serif;max-width:80%;margin:2.2vh 0 1vh}
+#rev .cite{font:600 clamp(1.1rem,2.4vw,2.6rem)/1.3 'DM Sans',sans-serif;color:#ffd9df;max-width:85%;margin-top:1vh}
+@keyframes pop{from{transform:scale(.2) rotate(-6deg);opacity:0;filter:blur(14px)}to{transform:none;opacity:1;filter:none}}
+.drum{width:min(40vh,60vw);height:min(40vh,60vw);position:relative;display:grid;place-items:center}
+.drum i{position:absolute;inset:0;border:4px solid var(--gold);border-radius:50%;animation:ring 1.1s ease-out infinite;opacity:0}
+.drum i:nth-child(2){animation-delay:.35s}.drum i:nth-child(3){animation-delay:.7s}
+@keyframes ring{from{transform:scale(.2);opacity:.9}to{transform:scale(1.25);opacity:0}}
+.drum b{font:800 clamp(2rem,6vw,6rem) 'Fraunces',serif;animation:shake .12s linear infinite}
+@keyframes shake{0%{transform:translate(2px,1px)}50%{transform:translate(-2px,-1px)}100%{transform:translate(1px,-2px)}}
+#conf{position:absolute;inset:0;z-index:6;pointer-events:none}
+.bigtro{width:min(24vh,30vw);height:auto;margin-bottom:1vh}
+/* certificate screen */
+#certscr{position:fixed;inset:0;z-index:150;background:#050506;display:none;overflow:auto;padding:14px}
+#certscr.on{display:block}
+#certscr .bar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px 0 14px}
+#certscr .box{max-width:1000px;margin:0 auto;box-shadow:0 20px 60px rgba(0,0,0,.7)}
+@media (min-width:900px){#app{max-width:760px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<div class="beam a"></div><div class="beam b"></div>
+<div id="sparks"></div>
+<div id="app"></div>
+<div id="rev"></div>
+<div id="certscr"></div>
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+"use strict";
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+const today=()=>new Date().toISOString().slice(0,10);
+const fmtDate=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'})}catch(e){return d||''}};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const STARTERS=['Most likely to reply-all','Chai break champion','Best excuse for a late meeting','Meeting MVP','Calm in chaos','Best desk snacks'];
+const EXTRA=['Kindest Slack reply','Quiet hero of the quarter','Best dad-joke delivery'];
+
+/* ---------- state ---------- */
+const S={isOwner:false,sample:null,dl:null,loaded:false,err:'',ev:null,results:null,mine:{},voted:false,
+  noms:{},ballots:[],votedAll:[],tab:'host',setup:null,desc:'',suggest:[],draftNoms:{},draftVote:{},busy:'',confirm:'',rev:null,cert:null};
+let pending=false;
+
+function toast(m){const t=$('#toast');t.innerHTML='<div class="toast">'+esc(m)+'</div>';clearTimeout(toast.t);toast.t=setTimeout(()=>t.innerHTML='',3200)}
+
+/* ---------- art ---------- */
+let trN=0;
+function trophy(cls){
+  const id='tg'+(trN++);
+  return `<svg class="trophy ${cls||''}" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#f2c75c"/><stop offset="1" stop-color="#a97a1c"/></linearGradient></defs>
+<path d="M28 8h44v30c0 19-10 31-22 33-12-2-22-14-22-33z" fill="url(#${id})"/>
+<path d="M28 15H12c0 17 6 27 18 31M72 15h16c0 17-6 27-18 31" fill="none" stroke="url(#${id})" stroke-width="5" stroke-linecap="round"/>
+<rect x="45" y="70" width="10" height="20" fill="url(#${id})"/>
+<path d="M30 90h40l5 18H25z" fill="url(#${id})"/>
+<rect x="22" y="108" width="56" height="8" rx="3" fill="#b3122d"/>
+<path d="M50 18l4 8.5 9.3 1.2-6.8 6.5 1.7 9.3L50 39l-8.2 4.500 1.700-9.300-6.800-6.500 9.300-1.200z" fill="#fff8dc" opacity=".92"/>
+<path d="M34 12h7l-9 56h-4z" fill="#fff" opacity=".28"/>
+</svg>`;
+}
+function sparkles(){
+  let h='';
+  for(let i=0;i<22;i++){
+    const s=8+Math.random()*14;
+    h+=`<svg class="sp" style="left:${Math.random()*100}vw;top:${Math.random()*100}vh;width:${s}px;height:${s}px;animation-delay:${(Math.random()*4).toFixed(2)}s;animation-duration:${(2.5+Math.random()*3).toFixed(1)}s" viewBox="0 0 20 20"><path d="M10 0l2.200 7.800L20 10l-7.800 2.200L10 20l-2.200-7.800L0 10l7.800-2.200z" fill="currentColor"/></svg>`;
+  }
+  $('#sparks').innerHTML=h;
+}
+
+/* ---------- certificate ---------- */
+const CERT_CSS=`
+.certwrap{container-type:inline-size;width:100%;aspect-ratio:297/210}
+.cert{position:relative;width:100%;height:100%;overflow:hidden;color:#f7efe0;text-align:center;font-family:'DM Sans',sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse 60% 55% at 50% 38%,#2b1d0b 0%,#0b0b0d 70%),#09090b}
+.cert .b1{position:absolute;inset:2.2cqw;border:.5cqw solid #d9a93a}
+.cert .b2{position:absolute;inset:3.4cqw;border:.15cqw solid rgba(242,199,92,.7)}
+.cert .cn{position:absolute;width:7cqw;height:7cqw;color:#f2c75c}
+.cert .cn.tl{left:3.4cqw;top:3.4cqw}.cert .cn.tr{right:3.4cqw;top:3.4cqw;transform:scaleX(-1)}
+.cert .cn.bl{left:3.4cqw;bottom:3.4cqw;transform:scaleY(-1)}.cert .cn.br{right:3.4cqw;bottom:3.4cqw;transform:scale(-1)}
+.cert .ev{font-size:1.45cqw;letter-spacing:.45em;text-transform:uppercase;color:#f2c75c;margin-top:2cqw}
+.cert .ttl{font-family:'Fraunces',serif;font-style:italic;font-weight:600;font-size:4.4cqw;line-height:1.1;margin:.6cqw 0;background:linear-gradient(180deg,#fff0b8,#f2c75c 50%,#c9962b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cert .pre{font-size:1.5cqw;color:#cfc6b2;letter-spacing:.12em;text-transform:uppercase;margin-top:1cqw}
+.cert .nm{font-family:'Fraunces',serif;font-weight:800;line-height:1.05;margin:.8cqw 0;padding:0 8cqw;background:linear-gradient(180deg,#fff0b8,#f2c75c 45%,#c9962b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cert .aw{display:inline-block;font-weight:700;font-size:2.3cqw;color:#fff;background:linear-gradient(180deg,#e0284a,#b3122d);padding:.7cqw 2.6cqw;border-radius:5cqw;margin:.8cqw 0}
+.cert .cit{font-family:'Fraunces',serif;font-style:italic;font-size:1.95cqw;line-height:1.4;max-width:68%;margin:1.2cqw auto 0;color:#f3e7cd}
+.cert .tro{width:7.5cqw;height:auto}
+.cert .ft{position:absolute;left:9cqw;right:9cqw;bottom:5.6cqw;display:flex;justify-content:space-between;align-items:flex-end;font-size:1.3cqw;color:#cfc6b2}
+.cert .ft div{min-width:20cqw;border-top:.12cqw solid rgba(242,199,92,.6);padding-top:.5cqw;letter-spacing:.08em}
+`;
+function certInner(w,cat,cite,ev){
+  const len=w.length, fs=len>26?4.4:len>18?5.8:7.6;
+  const corner='<svg class="cn %C%" viewBox="0 0 40 40"><path d="M2 38V2h36M8 38V8h30M14 2v12h-12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M20 14l1.800 4.200L26 20l-4.200 1.800L20 26l-1.800-4.200L14 20l4.200-1.800z" fill="currentColor"/></svg>';
+  const c=k=>corner.replace('%C%',k);
+  return `<div class="certwrap"><div class="cert"><div class="b1"></div><div class="b2"></div>${c('tl')}${c('tr')}${c('bl')}${c('br')}
+  <div class="ev">${esc(ev.name)}</div>
+  ${trophy('tro')}
+  <div class="ttl">Certificate of Awesomeness</div>
+  <div class="pre">proudly presented to</div>
+  <div class="nm" style="font-size:${fs}cqw">${esc(w)}</div>
+  <div class="aw">${esc(cat)}</div>
+  <div class="cit">${esc(cite[0]||'')}<br>${esc(cite[1]||'')}</div>
+  <div class="ft"><div>${esc(fmtDate(ev.date))}</div><div>With love from the whole team</div></div>
+  </div></div>`;
+}
+function openCert(cid,name){S.cert={cid,name};renderCert()}
+function renderCert(){
+  const el=$('#certscr');
+  if(!S.cert){el.classList.remove('on');el.innerHTML='';return}
+  const {cid,name}=S.cert,ev=S.ev,r=S.results&&S.results.cats[cid],cat=(catOf(cid)||{}).name||'';
+  const cite=(r&&r.citation&&r.citation[name])||fallbackCite(name,cat,[]);
+  el.innerHTML=`<div class="bar"><button class="btn ghost" data-act="cert-close">← Back</button>${S.dl?'<button class="btn" data-act="cert-dl">Download for printing / PDF</button>':''}</div>
+  <div class="box">${certInner(name,cat,cite,ev)}</div>
+  <p class="muted" style="text-align:center;max-width:560px;margin:14px auto">${S.dl?'Open the downloaded file — it opens the print dialog on its own. Choose “Save as PDF” as the printer.':'Use your browser’s print command (Ctrl/Cmd + P) and choose “Save as PDF”.'}</p>`;
+  el.classList.add('on');
+}
+async function dlCert(){
+  const {cid,name}=S.cert,ev=S.ev,r=S.results.cats[cid],cat=(catOf(cid)||{}).name||'';
+  const cite=(r.citation&&r.citation[name])||fallbackCite(name,cat,[]);
+  const html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+esc(name+' – '+cat)+'</title><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600..900;1,9..144,500..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"><style>'+CERT_CSS+
+  '@page{size:A4 landscape;margin:0}html,body{margin:0;background:#222}.certwrap{width:297mm;height:210mm;margin:0 auto;aspect-ratio:auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}@media print{html,body{background:none}}</style></head><body>'+
+  certInner(name,cat,cite,ev)+'<script>addEventListener("load",function(){setTimeout(function(){print()},900)})<\/script></body></html>';
+  const fn=('Certificate - '+name+' - '+cat).replace(/[^\w\- ]+/g,'')+'.html';
+  try{await S.dl.save({filename:fn,data:html})}
+  catch(e){try{await S.dl.save({filename:fn,data:new Blob([html],{type:'text/html'})})}catch(e2){toast('Download was cancelled or unavailable')}}
+}
+function catOf(cid){return cid==='lifetime'?{id:'lifetime',name:'Lifetime Achievement'}:(S.ev&&S.ev.cats.find(c=>c.id===cid))}
+function fallbackCite(name,cat,reasons){
+  const r=reasons&&reasons[0];
+  return ['By popular acclaim, '+name+' is officially our '+cat.toLowerCase()+'.',r?('Because '+r.replace(/^\W+/,'').replace(/[.!]+$/,'')+' — and we love you for it.'):'The team salutes you with great affection (and a little confetti).'];
+}
+
+/* ---------- init ---------- */
+// The publishable key is designed to be public; row-level security protects the data.
+const SB_URL='https://nxddsdgwqaefrovehggi.supabase.co';
+const SB_KEY='sb_publishable_VyIMsRWMEX--oPdE-zAIew_TJAwk8wg';
+let sb=null,pollT=null,code=null;
+const niceErr=e=>{const m=String(e&&(e.message||e.error_description)||e||'Something went wrong');return /anonymous/i.test(m)?'Anonymous sign-ins are switched off for this project.':m};
+
+async function askAI(prompt){
+  const {data,error}=await sb.functions.invoke('ai',{body:{prompt}});
+  if(error||!data||!data.text)throw new Error('AI is not switched on');
+  return data.text;
+}
+const aiSample=async p=>({text:await askAI(p)});
+aiSample.json=async p=>{const t=await askAI(p);const m=t.match(/\[[\s\S]*\]/);return JSON.parse(m?m[0]:t)};
+const fileSaver={save:async({filename,data})=>{
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/html'}));a.download=filename;
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
+}};
+
+async function boot(){
+  sparkles();render(true);
+  const st=document.createElement('style');st.textContent=CERT_CSS;document.head.appendChild(st);
+  S.dl=fileSaver;S.sample=aiSample;
+  code=(new URLSearchParams(location.search).get('e')||'').trim().toUpperCase()||null;
+  if(!window.supabase){S.err='Could not load the Supabase library. Check your connection.';S.loaded=true;render(true);return}
+  sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+  try{
+    let {data:{session}}=await sb.auth.getSession();
+    if(!session&&code){const r=await sb.auth.signInAnonymously();if(r.error)throw r.error;session=r.data.session}
+    S.user=session?session.user:null;
+    S.isHostUser=!!(S.user&&!S.user.is_anonymous);
+    if(code){await load();pollT=setInterval(()=>{if(!S.rev)load()},4000)}
+    else{if(S.isHostUser)await loadMine();S.loaded=true}
+  }catch(e){S.err=niceErr(e);S.loaded=true}
+  render(true);
+}
+async function load(){
+  try{
+    const {data,error}=await sb.rpc('aw_get_event',{p_code:code});
+    if(error)throw error;
+    S.err='';
+    if(!data){S.ev=null;S.notFound=true;S.loaded=true;render();return}
+    S.notFound=false;S.ev=data;S.isOwner=!!data.is_host;S.results=data.results||null;S.mine=data.mine||{};S.voted=!!data.voted;
+    if(S.isOwner)await loadHostData();
+    S.loaded=true;
+    if(S.cert)renderCert();
+    render();
+  }catch(e){S.err=niceErr(e);S.loaded=true;render()}
+}
+async function loadHostData(){
+  const id=S.ev.id;
+  const [c,n,v,b]=await Promise.all([
+    sb.from('aw_claims').select('user_id,name').eq('event_id',id),
+    sb.from('aw_noms').select('user_id,cat_id,to_name,reason').eq('event_id',id),
+    sb.from('aw_voted').select('user_id').eq('event_id',id),
+    sb.from('aw_ballots').select('choices').eq('event_id',id)]);
+  const nameOf={};(c.data||[]).forEach(x=>nameOf[x.user_id]=x.name);
+  S.noms={};
+  (n.data||[]).forEach(x=>{const o=S.noms[x.user_id]||(S.noms[x.user_id]={from:nameOf[x.user_id]||'?',items:{}});o.items[x.cat_id]={to:x.to_name,reason:x.reason}});
+  S.votedAll=(v.data||[]).map(x=>x.user_id);
+  S.ballots=(b.data||[]).map(x=>({choices:x.choices}));
+}
+async function loadMine(){
+  const {data}=await sb.from('aw_events').select('code,name,date,stage').order('created_at',{ascending:false});
+  S.mineEvents=data||[];
+}
+async function hostAuth(mode){
+  const a=S.auth||{};
+  if(!a.email||!a.pw)return toast('Enter your email and a password');
+  if(mode==='up'&&a.pw.length<8)return toast('Use a password of at least 8 characters');
+  S.busy='auth';render(true);
+  try{
+    const creds={email:a.email.trim(),password:a.pw};
+    const {data,error}=await(mode==='up'?sb.auth.signUp(creds):sb.auth.signInWithPassword(creds));
+    if(error)throw error;
+    if(!data.session)throw new Error('Check your inbox to confirm your email, then sign in.');
+    S.user=data.session.user;S.isHostUser=!S.user.is_anonymous;S.auth=null;await loadMine();
+  }catch(e){toast(niceErr(e))}
+  S.busy='';render(true);
+}
+async function saveResults(r){
+  const {error}=await sb.from('aw_results').upsert({event_id:S.ev.id,data:{order:r.order,cats:r.cats},shown:r.shown||0});
+  if(error)throw error;
+}
+function landing(){
+  let h=card(`<h2>Join an awards night</h2><p class="muted">Got a link? Just open it. Or type the event code.</p><div class="row"><input type="text" class="grow" data-k="jcode" placeholder="CODE" maxlength="8" style="text-transform:uppercase" value="${esc(S.jcode||'')}"><button class="btn" data-act="join">Join</button></div>`);
+  if(S.isHostUser){
+    h+=S.creating?hostSetup():card(`<h2>Your events</h2>${(S.mineEvents||[]).map(e=>`<a class="pbtn" style="text-decoration:none;margin-bottom:8px" href="?e=${esc(e.code)}"><span>${esc(e.name)}</span><span class="muted">${esc(e.stage)} · ${esc(e.code)}</span></a>`).join('')||'<p class="muted">No events yet.</p>'}<button class="btn crim block" style="margin-top:12px" data-act="new-event">+ Create an event</button><button class="btn ghost sm" style="margin-top:12px" data-act="host-out">Sign out</button>`);
+  }else{
+    const a=S.auth||{};
+    h+=card(`<h2>Host sign-in</h2><p class="muted">Hosts sign in with email to create and run an event.</p>
+    <label class="l">Email</label><input type="email" data-k="hemail" autocomplete="email" value="${esc(a.email||'')}">
+    <label class="l">Password</label><input type="password" data-k="hpw" autocomplete="current-password" value="${esc(a.pw||'')}">
+    <div class="row" style="margin-top:12px"><button class="btn grow" data-act="host-in" ${S.busy?'disabled':''}>Sign in</button><button class="btn ghost grow" data-act="host-up" ${S.busy?'disabled':''}>Create account</button></div>`);
+  }
+  return h;
+}
+function shareCard(){
+  const link=location.origin+location.pathname+'?e='+S.ev.code;
+  return card(`<h3>Share this link</h3><input type="text" readonly value="${esc(link)}" onclick="this.select()"><div class="row" style="margin-top:8px"><button class="btn sm grow" data-act="copy-link">Copy link</button></div><p class="muted">Event code <b style="color:var(--gold)">${esc(S.ev.code)}</b>. Your team joins from the link with no account.</p>`);
+}
+
+/* ---------- views ---------- */
+const myName=()=>(S.ev&&S.ev.me)||null;
+const header=()=>`<header class="top">${trophy('tro')}<h1 class="serif goldtxt">${S.ev&&S.ev.name?esc(S.ev.name):'The Gold Standard <em>Awards</em>'}</h1><div class="sub">${S.ev?'Year-end awards night':'Glamour · Gratitude · Giggles'}</div></header>`;
+function card(inner){return `<div class="card">${inner}</div>`}
+
+function render(force){
+  const a=document.activeElement,app=$('#app');
+  if(!force&&a&&app.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)){pending=true;return}
+  pending=false;
+  let h=header();
+  if(!S.loaded&&!S.err) h+=card('<p class="muted" style="text-align:center">Rolling out the red carpet…</p>');
+  else if(!sb) h+=card(`<h2>Can’t reach the party</h2><p class="err">${esc(S.err)}</p>`);
+  else if(S.err&&!S.ev) h+=card(`<h2>Couldn’t connect</h2><p class="err">${esc(S.err)}</p>`);
+  else if(!code) h+=landing();
+  else if(S.notFound||!S.ev) h+=card('<h2>Event not found</h2><p class="muted">Check the link or code with your host.</p><a class="btn sm" href="?" style="text-decoration:none;display:inline-block">Home</a>');
+  else if(S.isOwner&&S.tab==='host') h+=hostConsole();
+  else h+=participant();
+  if(S.isOwner&&S.ev) h+=`<div class="nav"><button class="btn ${S.tab==='host'?'':'ghost'}" data-act="tab" data-v="host">🎬 Host console</button><button class="btn ${S.tab==='me'?'':'ghost'}" data-act="tab" data-v="me">🙋 My view</button></div>`;
+  app.innerHTML=h;
+}
+document.addEventListener('focusout',()=>setTimeout(()=>{const a=document.activeElement;if(pending&&!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))render(true)},60));
+
+/* ----- participant ----- */
+function participant(){
+  const ev=S.ev;
+  if(ev.stage==='setup') return card('<h2>The host is polishing the trophies ✨</h2><p class="muted">Nominations open very soon. Keep this link handy.</p>');
+  const me=myName();
+  if(!me) return pickName();
+  const top=`<div class="me"><span>You are <b style="color:var(--gold)">${esc(me)}</b></span>${S.voted||ev.stage==='done'?'':'<button class="btn ghost sm" data-act="switch-name">Not me</button>'}</div>`;
+  if(ev.stage==='nominate') return top+nominateView(me);
+  if(ev.stage==='vote') return top+voteView(me);
+  return top+winnersWall();
+}
+function pickName(){
+  const taken=new Set(S.ev.taken||[]);
+  return card(`<h2>Who are you?</h2><p class="muted">Tap your name. Names already claimed are greyed out.</p><div class="people">${
+    S.ev.people.map((p,i)=>`<button class="pbtn" data-act="claim" data-name="${esc(p)}" ${taken.has(p)?'disabled':''}>${esc(p)}<span class="muted">${taken.has(p)?'taken':''}</span></button>`).join('')}</div>
+    <p class="muted" style="margin-top:12px">🔒 Your votes are anonymous. Nominations are seen only by the host.</p>`);
+}
+function nominateView(me){
+  const others=S.ev.people.filter(p=>p!==me);
+  const done=S.ev.cats.filter(c=>S.mine[c.id]).length;
+  return card(`<span class="tag">Step 1 · Nominations</span><h2 style="margin-top:8px">Celebrate your colleagues</h2><p class="muted">Pick someone for each award (never yourself) and give one short, kind reason. ${done}/${S.ev.cats.length} done.</p>`)+
+  S.ev.cats.map(c=>{
+    const saved=S.mine[c.id],d=S.draftNoms[c.id]||saved||{};
+    return card(`<h3>${esc(c.name)}</h3>
+      <label class="l">Nominee</label>
+      <select data-k="nom-to" data-cat="${esc(c.id)}"><option value="">Choose a colleague…</option>${others.map(p=>`<option ${d.to===p?'selected':''} value="${esc(p)}">${esc(p)}</option>`).join('')}</select>
+      <label class="l">Why? (one short reason)</label>
+      <textarea maxlength="140" placeholder="e.g. Has never once missed a chai break" data-k="nom-why" data-cat="${esc(c.id)}">${esc(d.reason||'')}</textarea>
+      <div class="row" style="margin-top:10px"><button class="btn sm grow" data-act="save-nom" data-cat="${esc(c.id)}">${saved?'Update nomination':'Save nomination'}</button>${saved?'<span class="ok">✓ saved</span>':''}</div>`);
+  }).join('');
+}
+function voteView(me){
+  if(S.voted) return card(`<h2>Your vote is in 🎉</h2><p class="muted">Thank you! Your ballot is anonymous. Get ready for the big reveal.</p>`);
+  const cats=S.ev.cats.filter(c=>(S.ev.nominees[c.id]||[]).length);
+  const need=cats.filter(c=>(S.ev.nominees[c.id]||[]).some(p=>p!==me));
+  const ready=need.every(c=>S.draftVote[c.id]);
+  return card(`<span class="tag">Step 2 · Voting</span><h2 style="margin-top:8px">Cast your votes</h2><p class="muted">One vote per award, never for yourself. 🔒 Votes are anonymous: nobody can see who voted for whom. You can’t change your ballot once submitted.</p>`)+
+  cats.map(c=>{
+    const opts=(S.ev.nominees[c.id]||[]).filter(p=>p!==me);
+    return card(`<h3>${esc(c.name)}</h3>${opts.length?`<div class="people">${opts.map(p=>`<button class="pbtn ${S.draftVote[c.id]===p?'on':''}" data-act="choose" data-cat="${esc(c.id)}" data-name="${esc(p)}">${esc(p)}<span class="dot"></span></button>`).join('')}</div>`:'<p class="muted">Nobody to vote for here (you were the only nominee). Skip this one.</p>'}`);
+  }).join('')+
+  `<button class="btn crim block" style="margin-top:6px" data-act="submit-vote" ${ready?'':'disabled'}>${ready?'Submit my ballot':'Pick one in every category to submit'}</button>`;
+}
+function winnersWall(){
+  const r=S.results;
+  if(!r||!r.shown) return card('<h2>Envelope, please… 🥁</h2><p class="muted">Voting is closed. The winners will be revealed on the big screen. This page updates live as each award is announced.</p>');
+  const me=myName();
+  return card('<h2>And the winners are…</h2>')+r.order.slice(0,r.shown).map(cid=>{
+    const c=catOf(cid),x=r.cats[cid];if(!c||!x)return'';
+    return card(`<span class="tag">${esc(c.name)}</span>${x.winners.map(w=>`<div class="win" style="margin-top:10px"><div class="t serif goldtxt">${esc(w)}</div>${(S.isOwner||w===me)?`<button class="btn sm" data-act="cert" data-cat="${esc(cid)}" data-name="${esc(w)}">Certificate</button>`:''}</div>`).join('')}<p class="muted" style="margin:8px 0 0">${x.special?'Presented by the host':(x.winners.length>1?'Co-winners · ':'')+x.count+' vote'+(x.count===1?'':'s')}</p>`);
+  }).join('');
+}
+
+/* ----- host ----- */
+function initSetup(){
+  const ev=S.ev;
+  return {name:ev?ev.name:'',date:ev?ev.date:today(),cats:ev?ev.cats.map(c=>({...c})):STARTERS.map(n=>({id:'c'+rid(),name:n})),peopleText:ev?ev.people.join('\n'):''};
+}
+function parsePeople(t){
+  const seen=new Set(),out=[];
+  t.split(/[\n,;]+/).map(s=>s.trim()).filter(Boolean).forEach(n=>{const k=n.toLowerCase();if(!seen.has(k)){seen.add(k);out.push(n)}});
+  return out;
+}
+function hostSetup(){
+  S.setup=S.setup||initSetup();const s=S.setup;
+  const have=new Set(s.cats.map(c=>c.name.toLowerCase()));
+  const extras=EXTRA.filter(n=>!have.has(n.toLowerCase())),sug=S.suggest.filter(n=>!have.has(n.toLowerCase()));
+  const np=parsePeople(s.peopleText).length;
+  return card(`<span class="tag">Host setup</span><h2 style="margin-top:8px">Create your awards night</h2>
+  <label class="l">Event name</label><input type="text" data-k="sname" value="${esc(s.name)}" placeholder="e.g. Team Mosaic Awards 2026" maxlength="60">
+  <label class="l">Date</label><input type="date" data-k="sdate" value="${esc(s.date)}">`)+
+  card(`<h3>Award categories (${s.cats.length}) <span class="muted">· 5 to 8</span></h3>
+  ${s.cats.map((c,i)=>`<div class="row" style="margin:6px 0"><input type="text" class="grow" maxlength="60" data-k="scat" data-i="${i}" value="${esc(c.name)}"><button class="btn ghost sm" data-act="del-cat" data-i="${i}" aria-label="Remove category">✕</button></div>`).join('')}
+  <div class="row" style="margin-top:8px"><button class="btn ghost sm" data-act="add-cat" ${s.cats.length>=8?'disabled':''}>+ Add category</button></div>
+  ${extras.length?`<div class="muted" style="margin-top:12px">More kind-and-funny ideas:</div><div class="chips">${extras.map(n=>`<button class="chip" data-act="add-chip" data-name="${esc(n)}">+ ${esc(n)}</button>`).join('')}</div>`:''}
+  <label class="l">✨ Made for your team (AI)</label>
+  <textarea data-k="sdesc" style="min-height:70px" placeholder="Describe your team in one line, e.g. 14 engineers across 3 time zones who live on chai and memes">${esc(S.desc)}</textarea>
+  <button class="btn sm block" style="margin-top:8px" data-act="ai-suggest" ${S.sample?'':'disabled'}>${S.busy==='suggest'?'Thinking up awards…':'Suggest categories with AI'}</button>
+  ${S.sample?'':'<p class="muted">AI suggestions aren’t available in this view.</p>'}
+  ${sug.length?`<div class="chips">${sug.map(n=>`<button class="chip" data-act="add-chip" data-name="${esc(n)}">+ ${esc(n)}</button>`).join('')}</div>`:''}`)+
+  card(`<h3>Your team (${np})</h3><p class="muted">Paste names, one per line or separated by commas.</p>
+  <textarea data-k="speople" style="min-height:150px" placeholder="Asha Rao&#10;Ben Carter&#10;Chidi Okafor">${esc(s.peopleText)}</textarea>`)+
+  `<div class="row"><button class="btn ghost grow" data-act="save-setup">Save draft</button><button class="btn crim grow" data-act="save-setup" data-open="1">Open nominations</button></div>
+  <p class="muted" style="margin-top:12px">After opening nominations you’ll get a link to share. Your team joins from it with no account.</p>`;
+}
+function stats(){
+  const ev=S.ev,total=ev.people.length,claimed=(ev.taken||[]).length;
+  const nominators=Object.values(S.noms).filter(n=>n&&n.items&&Object.keys(n.items).length).length;
+  return `<div class="stat"><div><b>${claimed}/${total}</b><span>joined</span></div><div><b>${nominators}</b><span>nominated</span></div><div><b>${S.votedAll.length}</b><span>voted</span></div></div>`;
+}
+function hostConsole(){
+  const ev=S.ev;
+  if(ev.stage==='setup') return hostSetup();
+  let h=card(`<span class="tag">Host console · ${ev.stage==='nominate'?'Nominations':ev.stage==='vote'?'Voting':'Reveal'}</span>${stats()}`);
+  h+=shareCard();h+=lifetimeCard();
+  if(ev.stage==='nominate'){
+    h+=card(`<h3>Review nominations</h3><p class="muted">Remove anything that feels unkind. Then open voting.</p>${
+      ev.cats.map(c=>{
+        const rows=[];
+        Object.entries(S.noms).forEach(([uid,n])=>{const it=n&&n.items&&n.items[c.id];if(it&&!gone(uid,c.id))rows.push({uid,from:n.from,it})});
+        return `<div style="margin-top:12px"><b style="color:var(--gold)">${esc(c.name)}</b>${rows.length?rows.map(r=>`<div class="nom"><div><b>${esc(r.it.to)}</b> <span class="muted">from ${esc(r.from)}</span><q>“${esc(r.it.reason)}”</q></div><button class="btn ghost sm" data-act="rm-nom" data-uid="${esc(r.uid)}" data-cat="${esc(c.id)}">Remove</button></div>`).join(''):'<div class="muted nom">No nominations yet</div>'}</div>`;
+      }).join('')}`);
+    h+=S.confirm==='vote'?card(`<h3>Open voting for everyone?</h3><p class="muted">Nominations will be locked. Categories with no nominees are skipped.</p><div class="row"><button class="btn ghost grow" data-act="confirm" data-v="">Not yet</button><button class="btn crim grow" data-act="open-vote">Yes, open voting</button></div>`):`<button class="btn crim block" data-act="confirm" data-v="vote">Open voting →</button>`;
+  } else if(ev.stage==='vote'){
+    h+=card(`<h3>Voting is open</h3><p class="muted">When everyone has voted, close voting. The app counts the ballots and asks AI to write a warm, funny citation for each winner.</p>`);
+    h+=S.confirm==='close'?card(`<h3>Close voting?</h3><p class="muted">${S.votedAll.length} of ${ev.people.length} have voted. This can’t be undone.</p><div class="row"><button class="btn ghost grow" data-act="confirm" data-v="">Wait</button><button class="btn crim grow" data-act="close-vote" ${S.busy?'disabled':''}>${S.busy?esc(S.busy):'Close & prepare reveal'}</button></div>`):`<button class="btn crim block" data-act="confirm" data-v="close">Close voting & prepare reveal →</button>`;
+  } else {
+    const r=S.results;
+    h+=card(`<h3>The stage is set 🎬</h3><p class="muted">Put this page on the big screen and press the button. Click, Space or → advances each moment.</p><button class="btn crim block" data-act="start-reveal" ${r&&r.order.length?'':'disabled'}>${r&&r.order.length?'Start the reveal':'No winners to reveal'}</button>`);
+    if(r&&r.shown) h+=winnersWall();
+  }
+  return h;
+}
+
+function lifetimeCard(){
+  const ev=S.ev,lt=ev.lifetime,L=S.lt=S.lt||{name:lt?lt.name:'',note:lt?lt.note:''};
+  return card(`<span class="tag">Host only</span><h3 style="margin-top:8px">🏅 Lifetime Achievement</h3>
+  <p class="muted">Not voted on: only you can give it. It’s revealed last, as the grand finale.${lt?` Currently: <b style="color:var(--gold)">${esc(lt.name)}</b>.`:''}</p>
+  <label class="l">Recipient</label>
+  <select data-k="ltname"><option value="">Choose someone…</option>${ev.people.map(p=>`<option ${L.name===p?'selected':''} value="${esc(p)}">${esc(p)}</option>`).join('')}</select>
+  <label class="l">Why them? (optional, helps the citation)</label>
+  <textarea maxlength="200" style="min-height:70px" data-k="ltnote" placeholder="e.g. Has been the heart of this team since day one">${esc(L.note)}</textarea>
+  <div class="row" style="margin-top:10px"><button class="btn sm grow" data-act="crown" ${S.busy?'disabled':''}>${S.busy==='crown'?'Writing citation…':lt?'Update recipient':'Give the award'}</button>${lt?'<button class="btn ghost sm" data-act="uncrown">Remove</button>':''}</div>`);
+}
+async function lifetimeEntry(name,note){
+  const ct=await citation(name,'Lifetime Achievement',note?[note]:[]);
+  return {winners:[name],count:0,total:0,special:true,top:{[name]:note||''},citation:{[name]:ct}};
+}
+async function crown(){
+  const L=S.lt||{};
+  if(!L.name)return toast('Choose a recipient');
+  S.busy='crown';render(true);
+  try{
+    const note=(L.note||'').trim();
+    await saveEv({lifetime:{name:L.name,note}});
+    if(S.results){
+      const r=S.results;r.cats.lifetime=await lifetimeEntry(L.name,note);
+      r.order=r.order.filter(id=>id!=='lifetime').concat('lifetime');
+      await saveResults(r);
+    }
+    toast('Lifetime Achievement saved 🏅');
+  }catch(e){toast('Could not save the award')}
+  S.busy='';render(true);
+}
+async function uncrown(){
+  try{
+    await saveEv({lifetime:null});
+    if(S.results&&S.results.cats.lifetime){const r=S.results;delete r.cats.lifetime;r.order=r.order.filter(id=>id!=='lifetime');if(r.shown>r.order.length)r.shown=r.order.length;await saveResults(r)}
+    S.lt=null;toast('Removed');render(true);
+  }catch(e){toast('Could not remove')}
+}
+
+/* ---------- actions ---------- */
+async function saveEv(patch){
+  const cols={};
+  ['name','date','cats','people','stage','nominees','removed','lifetime'].forEach(k=>{if(k in patch)cols[k]=patch[k]});
+  const {error}=await sb.from('aw_events').update(cols).eq('id',S.ev.id);
+  if(error)throw error;
+  Object.assign(S.ev,patch);
+}
+async function aiSuggest(){
+  const s=S.setup;if(!S.desc.trim()){toast('Describe your team in a line first');return}
+  S.busy='suggest';render(true);
+  try{
+    const arr=await S.sample.json(`You help a host plan a fun, warm year-end awards night for a team. Team description: "${S.desc.trim().slice(0,300)}".
+Existing categories: ${s.cats.map(c=>c.name).join('; ')}.
+Suggest 6 NEW award categories made for this team. Rules: playful and kind, never mean or personal, no mention of looks, health or private life, each under 7 words, phrased like "Most likely to…", "Best…" or "Champion of…". Reply with ONLY a JSON array of 6 strings.`);
+    S.suggest=(Array.isArray(arr)?arr:[]).filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim().slice(0,60)).slice(0,8);
+    if(!S.suggest.length)toast('No ideas came back. Try again.');
+  }catch(e){toast(e&&e.code==='rate_limited'?'Slow down a moment, then try again':'AI suggestions unavailable right now')}
+  S.busy='';render(true);
+}
+async function saveSetup(open){
+  const s=S.setup,people=parsePeople(s.peopleText),cats=s.cats.map(c=>({id:c.id,name:c.name.trim()})).filter(c=>c.name);
+  if(!s.name.trim())return toast('Give your event a name');
+  if(open){
+    if(cats.length<5||cats.length>8)return toast('Choose 5 to 8 categories');
+    if(people.length<3)return toast('Add at least 3 team members');
+  }
+  try{
+    if(!S.ev){
+      const {data,error}=await sb.rpc('aw_create_event',{p_name:s.name.trim(),p_date:s.date||today(),p_cats:cats,p_people:people});
+      if(error)throw error;
+      if(open){const r=await sb.from('aw_events').update({stage:'nominate'}).eq('id',data.id);if(r.error)throw r.error}
+      location.href='?e='+data.code;return;
+    }
+    await saveEv({name:s.name.trim(),date:s.date||today(),cats,people,stage:open?'nominate':'setup'});
+    S.setup=null;toast(open?'Nominations are open! Share the link 🎉':'Draft saved');render(true);
+  }catch(e){toast('Could not save: '+niceErr(e))}
+}
+async function claim(name){
+  try{
+    const {error}=await sb.rpc('aw_claim',{p_event:S.ev.id,p_name:name});
+    if(error)throw error;
+    await load();
+  }catch(e){toast(niceErr(e));await load()}
+}
+async function saveNom(cat){
+  const d=S.draftNoms[cat]||S.mine[cat]||{};
+  if(!d.to)return toast('Choose a nominee');
+  if(d.to===myName())return toast('No self-nominations, you modest star!');
+  if(!(d.reason||'').trim())return toast('Add one short reason');
+  try{
+    const {error}=await sb.rpc('aw_save_nom',{p_event:S.ev.id,p_cat:cat,p_to:d.to,p_reason:d.reason.trim().slice(0,140)});
+    if(error)throw error;
+    S.mine=Object.assign({},S.mine,{[cat]:{to:d.to,reason:d.reason.trim().slice(0,140)}});
+    toast('Nomination saved ✓');render(true);
+  }catch(e){toast(niceErr(e))}
+}
+async function rmNom(uid,cat){
+  const rem=((S.ev&&S.ev.removed)||[]).concat(uid+'|'+cat);
+  try{await saveEv({removed:rem})}catch(e){toast('Could not remove')}
+}
+const gone=(uid,cat)=>((S.ev&&S.ev.removed)||[]).includes(uid+'|'+cat);
+async function openVoting(){
+  const nominees={};
+  S.ev.cats.forEach(c=>{
+    const set=[];
+    Object.entries(S.noms).forEach(([uid,n])=>{const it=n&&n.items&&n.items[c.id];if(it&&!gone(uid,c.id)&&S.ev.people.includes(it.to)&&!set.includes(it.to))set.push(it.to)});
+    nominees[c.id]=set;
+  });
+  try{await saveEv({stage:'vote',nominees});S.confirm='';toast('Voting is open!')}catch(e){toast('Could not open voting')}
+}
+async function submitVote(){
+  const me=myName(),choices={};
+  S.ev.cats.forEach(c=>{const v=S.draftVote[c.id];if(v&&v!==me&&(S.ev.nominees[c.id]||[]).includes(v))choices[c.id]=v});
+  try{
+    const {error}=await sb.rpc('aw_cast_vote',{p_event:S.ev.id,p_choices:choices});
+    if(error)throw error;
+    S.voted=true;toast('Vote cast! 🗳️');render(true);
+  }catch(e){toast(niceErr(e))}
+}
+async function citation(name,cat,reasons){
+  if(!S.sample)return fallbackCite(name,cat,reasons);
+  try{
+    const out=await S.sample(`Write a warm, funny TWO-line citation for an office awards night.
+Award: "${cat}". Winner: ${name}. Event: ${S.ev.name}.
+What colleagues said about them:
+${reasons.slice(0,6).map(r=>'- '+r).join('\n')||'- (no notes)'}
+Rules: exactly two short lines separated by a newline, no title, no quotes, no emoji. Affectionate and playful. Tease the lovable quirk, never the person: nothing mean, personal, or about looks, health, age or private life. Reply with only the two lines.`);
+    const lines=String(out.text||'').split('\n').map(l=>l.replace(/^["“\s]+|["”\s]+$/g,'')).filter(Boolean);
+    if(lines.length>=2)return [lines[0].slice(0,140),lines[1].slice(0,140)];
+    if(lines.length===1){const fb=fallbackCite(name,cat,reasons);return [lines[0].slice(0,140),fb[1]]}
+  }catch(e){}
+  return fallbackCite(name,cat,reasons);
+}
+async function closeVoting(){
+  const ev=S.ev,res={shown:0,order:[],cats:{}},jobs=[];
+  ev.cats.forEach(c=>{
+    const allowed=ev.nominees[c.id]||[],counts={};
+    S.ballots.forEach(b=>{const n=b&&b.choices&&b.choices[c.id];if(n&&allowed.includes(n))counts[n]=(counts[n]||0)+1});
+    const max=Math.max(0,...Object.values(counts));
+    if(!max)return;
+    const winners=Object.keys(counts).filter(n=>counts[n]===max);
+    const reasons={},top={};
+    winners.forEach(w=>{
+      reasons[w]=[];
+      Object.entries(S.noms).forEach(([uid,n])=>{const it=n&&n.items&&n.items[c.id];if(it&&it.to===w&&!gone(uid,c.id))reasons[w].push(it.reason)});
+      top[w]=reasons[w].slice().sort((a,b)=>b.length-a.length)[0]||'';
+    });
+    res.order.push(c.id);
+    res.cats[c.id]={winners,count:max,total:Object.values(counts).reduce((a,b)=>a+b,0),top,citation:{}};
+    winners.forEach(w=>jobs.push(citation(w,c.name,reasons[w]).then(ct=>{res.cats[c.id].citation[w]=ct})));
+  });
+  S.busy='Writing citations…';render(true);
+  try{
+    if(ev.lifetime&&ev.people.includes(ev.lifetime.name)){jobs.push(lifetimeEntry(ev.lifetime.name,ev.lifetime.note).then(en=>{res.cats.lifetime=en;res.order.push('lifetime')}))}
+    await Promise.all(jobs);
+    res.order=res.order.filter(id=>id!=='lifetime').concat(res.cats.lifetime?['lifetime']:[]);
+    await saveResults(res);
+    await saveEv({stage:'done'});
+    S.confirm='';toast('Reveal is ready 🎬');
+  }catch(e){toast('Could not prepare the reveal: '+(e&&e.message||''))}
+  S.busy='';render(true);
+}
+
+/* ---------- reveal ---------- */
+let revTimer=null,ac=null,confRaf=null;
+function revList(){const r=S.results;return r?r.order.filter(id=>r.cats[id]&&catOf(id)):[]}
+function startReveal(){S.rev={i:0,phase:'open'};$('#rev').classList.add('on');renderRev()}
+function exitReveal(){clearTimeout(revTimer);cancelAnimationFrame(confRaf);S.rev=null;const r=$('#rev');r.classList.remove('on');r.innerHTML='';render(true)}
+function renderRev(){
+  const R=S.rev;if(!R)return;
+  const list=revList(),ev=S.ev,cid=list[R.i],cat=cid&&catOf(cid),x=cid&&S.results.cats[cid];
+  let body='',hint='Click · Space · → to continue';
+  if(R.phase==='open'){
+    body=`${trophy('bigtro')}<div class="kick">Tonight, live from the office</div><div class="cat goldtxt">${esc(ev.name)}</div><div class="kick">${list.length} awards · one envelope each</div>`;
+    hint='Click to begin';
+  }else if(R.phase==='intro'){
+    body=`<div class="kick">${cid==='lifetime'?'The grand finale · chosen by the host':`Award ${R.i+1} of ${list.length}`}</div><div class="cat goldtxt">${esc(cat.name)}</div><div class="kick">And the winner is…</div>`;
+  }else if(R.phase==='drum'){
+    body=`<div class="kick">${esc(cat.name)}</div><div class="drum"><i></i><i></i><i></i><b class="goldtxt">🥁</b></div>`;
+    hint='Drumroll…';
+  }else if(R.phase==='win'){
+    const multi=x.winners.length>1;
+    body=`${trophy('bigtro')}<div class="kick">${esc(cat.name)}${multi?' · co-winners!':''}</div>
+    ${x.winners.map(w=>`<div class="winname goldtxt ${multi?'multi':''}">${esc(w)}</div>`).join('')}
+    <div class="votes">${x.special?'A very special honour':x.count+' vote'+(x.count===1?'':'s')+(multi?' each':'')}</div>
+    ${x.winners.map(w=>x.top[w]?`<div class="why">“${esc(x.top[w])}”</div>`:'').slice(0,2).join('')}
+    ${x.winners.length===1&&x.citation[x.winners[0]]?`<div class="cite">${esc(x.citation[x.winners[0]][0])}<br>${esc(x.citation[x.winners[0]][1])}</div>`:''}`;
+    hint=R.i+1<list.length?'Click for the next award':'Click for the finale';
+  }else{
+    body=`${trophy('bigtro')}<div class="cat goldtxt" style="font-size:clamp(2.4rem,6vw,6rem)">That’s a wrap!</div><div class="kick">Congratulations to all our winners</div>
+    <div style="margin-top:3vh;font-size:clamp(1rem,2.2vw,2rem);line-height:1.6">${list.map(id=>{const c=catOf(id);return `<div><span style="color:var(--gold)">${esc(c.name)}</span> — <b>${esc(S.results.cats[id].winners.join(' & '))}</b></div>`}).join('')}</div>`;
+    hint='Certificates are on each winner’s page · click to close';
+  }
+  $('#rev').innerHTML=`<div class="spot"></div><div class="curtL"></div><div class="curtR"></div><button class="x" data-act="rev-exit">Exit</button><div class="stage">${body}</div><canvas id="conf"></canvas><div class="hint">${hint}</div>`;
+}
+function advance(){
+  const R=S.rev;if(!R)return;
+  const n=revList().length;
+  clearTimeout(revTimer);
+  if(R.phase==='open'){R.phase=n?'intro':'end'}
+  else if(R.phase==='intro'){R.phase='drum';drumroll(4.2);revTimer=setTimeout(()=>{if(S.rev&&S.rev.phase==='drum')advance()},4300)}
+  else if(R.phase==='drum'){R.phase='win';onWin()}
+  else if(R.phase==='win'){if(R.i+1<n){R.i++;R.phase='intro'}else R.phase='end'}
+  else{exitReveal();return}
+  renderRev();
+  if(R.phase==='win')confetti();
+}
+async function onWin(){
+  const R=S.rev,r=S.results;
+  if(R.i+1>(r.shown||0)){r.shown=R.i+1;try{await saveResults(r)}catch(e){}}
+}
+function drumroll(sec){
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    ac=ac||new AC();if(ac.state==='suspended')ac.resume();
+    const t0=ac.currentTime+.05;let t=0,gap=.17;
+    const nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    const noise=(at,dur,freq,type,vol)=>{const s=ac.createBufferSource();s.buffer=nb;const f=ac.createBiquadFilter();f.type=type;f.frequency.value=freq;const g=ac.createGain();g.gain.setValueAtTime(vol,at);g.gain.exponentialRampToValueAtTime(.001,at+dur);s.connect(f);f.connect(g);g.connect(ac.destination);s.start(at);s.stop(at+dur+.05)};
+    while(t<sec-.1){noise(t0+t,.12,1800,'bandpass',.12+.35*(t/sec));t+=gap;gap=Math.max(.04,gap*.93)}
+    noise(t0+sec,1.6,5500,'highpass',.45);
+    const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(150,t0+sec);o.frequency.exponentialRampToValueAtTime(45,t0+sec+.5);g.gain.setValueAtTime(.7,t0+sec);g.gain.exponentialRampToValueAtTime(.001,t0+sec+.7);o.connect(g);g.connect(ac.destination);o.start(t0+sec);o.stop(t0+sec+.8);
+  }catch(e){}
+}
+function confetti(){
+  const cv=$('#conf');if(!cv)return;
+  cv.width=innerWidth;cv.height=innerHeight;const g=cv.getContext('2d');
+  const cols=['#f2c75c','#fff0b8','#e0284a','#b3122d','#ffffff','#c9962b'];
+  const P=Array.from({length:220},()=>({x:innerWidth/2+(Math.random()-.5)*innerWidth*.3,y:innerHeight*.45,vx:(Math.random()-.5)*22,vy:-8-Math.random()*20,w:6+Math.random()*9,h:4+Math.random()*8,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[Math.floor(Math.random()*cols.length)]}));
+  let f=0;cancelAnimationFrame(confRaf);
+  (function tick(){
+    g.clearRect(0,0,cv.width,cv.height);
+    P.forEach(p=>{p.vy+=.45;p.vx*=.992;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-p.w/2,-p.h/2,p.w,p.h);g.restore()});
+    if(++f<260&&$('#conf')===cv)confRaf=requestAnimationFrame(tick);
+  })();
+}
+document.addEventListener('keydown',e=>{
+  if(!S.rev)return;
+  if(e.key===' '||e.key==='Enter'||e.key==='ArrowRight'){e.preventDefault();advance()}
+  else if(e.key==='Escape')exitReveal();
+});
+$('#rev').addEventListener('click',e=>{if(e.target.closest('[data-act="rev-exit"]'))exitReveal();else advance()});
+
+/* ---------- events ---------- */
+document.addEventListener('input',e=>{
+  const t=e.target,k=t.dataset&&t.dataset.k;if(!k)return;
+  const s=S.setup;
+  if(k==='sname')s.name=t.value;
+  else if(k==='sdate')s.date=t.value;
+  else if(k==='scat')s.cats[+t.dataset.i].name=t.value;
+  else if(k==='speople')s.peopleText=t.value;
+  else if(k==='sdesc')S.desc=t.value;
+  else if(k==='ltname')(S.lt=S.lt||{}).name=t.value;
+  else if(k==='ltnote')(S.lt=S.lt||{}).note=t.value;
+  else if(k==='jcode')S.jcode=t.value;
+  else if(k==='hemail')(S.auth=S.auth||{}).email=t.value;
+  else if(k==='hpw')(S.auth=S.auth||{}).pw=t.value;
+  else if(k==='nom-why'||k==='nom-to'){
+    const c=t.dataset.cat,d=S.draftNoms[c]||(S.draftNoms[c]=Object.assign({},S.mine[c]));
+    if(k==='nom-why')d.reason=t.value;else d.to=t.value;
+  }
+});
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.k==='nom-to'){const c=e.target.dataset.cat,d=S.draftNoms[c]||(S.draftNoms[c]=Object.assign({},S.mine[c]));d.to=e.target.value}});
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-act]');if(!b||b.closest('#rev'))return;
+  const a=b.dataset.act,D=b.dataset;
+  if(a==='tab'){S.tab=D.v;render(true)}
+  else if(a==='claim')claim(D.name);
+  else if(a==='switch-name'){try{const {error}=await sb.rpc('aw_unclaim',{p_event:S.ev.id});if(error)throw error;await load()}catch(e2){toast(niceErr(e2))}}
+  else if(a==='add-cat'){if(S.setup.cats.length<8){S.setup.cats.push({id:'c'+rid(),name:''});render(true)}}
+  else if(a==='del-cat'){S.setup.cats.splice(+D.i,1);render(true)}
+  else if(a==='add-chip'){if(S.setup.cats.length<8){S.setup.cats.push({id:'c'+rid(),name:D.name});render(true)}else toast('Maximum 8 categories')}
+  else if(a==='ai-suggest')aiSuggest();
+  else if(a==='crown')crown();
+  else if(a==='join'){const c=(S.jcode||'').trim().toUpperCase();if(c)location.href='?e='+encodeURIComponent(c)}
+  else if(a==='new-event'){S.creating=true;render(true)}
+  else if(a==='host-in')hostAuth('in');
+  else if(a==='host-up')hostAuth('up');
+  else if(a==='host-out'){await sb.auth.signOut();location.href=location.pathname}
+  else if(a==='copy-link'){try{await navigator.clipboard.writeText(location.origin+location.pathname+'?e='+S.ev.code);toast('Link copied')}catch(e2){toast('Select the link and copy it')}}
+  else if(a==='uncrown')uncrown();
+  else if(a==='save-setup')saveSetup(!!D.open);
+  else if(a==='save-nom')saveNom(D.cat);
+  else if(a==='rm-nom')rmNom(D.uid,D.cat);
+  else if(a==='confirm'){S.confirm=D.v;render(true)}
+  else if(a==='open-vote')openVoting();
+  else if(a==='choose'){S.draftVote[D.cat]=D.name;render(true)}
+  else if(a==='submit-vote')submitVote();
+  else if(a==='close-vote')closeVoting();
+  else if(a==='start-reveal')startReveal();
+  else if(a==='cert')openCert(D.cat,D.name);
+  else if(a==='cert-close'){S.cert=null;renderCert()}
+  else if(a==='cert-dl')dlCert();
+});
+boot();
+</script>
+</body>
+</html>
+
